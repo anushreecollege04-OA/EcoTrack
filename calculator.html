@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Carbon Footprint Calculator - EcoTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .calculator-section {
+            min-height: 80vh;
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calculator-box {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .calculator-box h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1b4332;
+        }
+
+        .calculator-box .intro {
+            text-align: center;
+            color: #52796f;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1b4332;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5d0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #f1f8f4;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .result h2 {
+            margin-bottom: 15px;
+        }
+
+        .carbon-number {
+            font-size: 40px;
+            font-weight: bold;
+            color: #2d6a4f;
+            margin: 10px 0;
+        }
+
+        .advice {
+            margin-top: 20px;
+            color: #52796f;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🌱 EcoTrack</div>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="#">Issues</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="#">Challenges</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+
+    <section class="calculator-section">
+
+        <div class="calculator-box">
+
+            <h1>🌍 Carbon Footprint Calculator</h1>
+
+            <p class="intro">
+                Enter some information about your daily lifestyle
+                to estimate your yearly carbon footprint.
+            </p>
+
+
+            <div class="form-group">
+
+                <label for="travel">
+                    🚗 How many kilometres do you travel per day?
+                </label>
+
+                <input
+                    type="number"
+                    id="travel"
+                    placeholder="Example: 20"
+                    min="0"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="electricity">
+                    ⚡ Monthly electricity consumption (kWh)
+                </label>
+
+                <input
+                    type="number"
+                    id="electricity"
+                    placeholder="Example: 150"
+                    min="0"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="diet">
+                    🍽️ What best describes your diet?
+                </label>
+
+                <select id="diet">
+
+                    <option value="1.5">
+                        Mostly vegetarian
+                    </option>
+
+                    <option value="2.5">
+                        Mixed diet
+                    </option>
+
+                    <option value="3.5">
+                        High meat consumption
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="waste">
+                    🗑️ Waste generated per week (kg)
+                </label>
+
+                <input
+                    type="number"
+                    id="waste"
+                    placeholder="Example: 5"
+                    min="0"
+                >
+
+            </div>
+
+
+            <button
+                class="button calculate-btn"
+                onclick="calculateFootprint()"
+            >
+                Calculate My Footprint
+            </button>
+
+
+            <div class="result" id="result">
+
+                <h2>Your Estimated Footprint</h2>
+
+                <div class="carbon-number">
+                    <span id="footprint">0</span>
+                    tonnes/year
+                </div>
+
+                <p id="status"></p>
+
+                <p class="advice">
+                    🌱 Try using public transport, reducing electricity
+                    consumption, minimizing waste, and choosing
+                    sustainable products.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            © 2026 EcoTrack | Protect Our Planet 🌱
+        </p>
+
+    </footer>
+
+
+    <script>
+
+    function calculateFootprint() {
+
+        const travel =
+            Number(document.getElementById("travel").value);
+
+        const electricity =
+            Number(document.getElementById("electricity").value);
+
+        const diet =
+            Number(document.getElementById("diet").value);
+
+        const waste =
+            Number(document.getElementById("waste").value);
+
+
+        if (
+            travel < 0 ||
+            electricity < 0 ||
+            waste < 0
+        ) {
+
+            alert("Please enter valid values.");
+
+            return;
+        }
+
+
+        const travelEmission =
+            travel * 365 * 0.12;
+
+        const electricityEmission =
+            electricity * 12 * 0.70;
+
+        const wasteEmission =
+            waste * 52 * 0.50;
+
+
+        const totalKg =
+            travelEmission +
+            electricityEmission +
+            wasteEmission +
+            (diet * 1000);
+
+
+        const totalTonnes =
+            totalKg / 1000;
+
+
+        const roundedResult =
+            totalTonnes.toFixed(2);
+
+
+        document.getElementById("footprint").textContent =
+            roundedResult;
+
+
+        localStorage.setItem(
+            "carbonFootprint",
+            roundedResult
+        );
+
+
+        let statusText;
+
+
+        if (totalTonnes < 2) {
+
+            statusText =
+                "🌱 Low impact — Great job!";
+
+        }
+
+        else if (totalTonnes < 4) {
+
+            statusText =
+                "🙂 Moderate impact — There is room for improvement.";
+
+        }
+
+        else {
+
+            statusText =
+                "⚠️ High impact — Consider adopting more sustainable habits.";
+
+        }
+
+
+        document.getElementById("status").textContent =
+            statusText;
+
+
+        document.getElementById("result").style.display =
+            "block";
+
+    }
+
+</script>
+
+</body>
+
+</html>

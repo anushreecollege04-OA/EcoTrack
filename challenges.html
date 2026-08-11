@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eco Challenges - EcoTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .challenge-hero {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+
+        .challenge-hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .challenge-hero p {
+            color: #52796f;
+            font-size: 18px;
+        }
+
+        .progress-box {
+            max-width: 1000px;
+            margin: 20px auto 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .points {
+            font-size: 40px;
+            font-weight: bold;
+            color: #2d6a4f;
+            margin: 10px;
+        }
+
+        .level {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1b4332;
+        }
+
+        .challenge-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px 80px;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .challenge-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .challenge-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .challenge-card h2 {
+            margin-bottom: 12px;
+            color: #1b4332;
+        }
+
+        .challenge-card p {
+            color: #52796f;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .challenge-points {
+            font-weight: bold;
+            color: #40916c;
+            margin-bottom: 15px;
+        }
+
+        .complete-btn {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .complete-btn.completed {
+            background: #95a99c;
+            cursor: default;
+        }
+
+        @media (max-width: 900px) {
+            .challenge-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .challenge-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .challenge-hero h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            🌱 EcoTrack
+        </div>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="issues.html">Issues</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="challenges.html">Challenges</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+    </nav>
+
+
+    <section class="challenge-hero">
+
+        <h1>🏆 Eco Challenges</h1>
+
+        <p>
+            Complete sustainable activities and earn points
+            while helping the planet.
+        </p>
+
+    </section>
+
+
+    <section class="progress-box">
+
+        <div>Your Eco Points</div>
+
+        <div class="points" id="points">0</div>
+
+        <div class="level" id="level">
+            🌱 Level 1 — Eco Beginner
+        </div>
+
+    </section>
+
+
+    <section class="challenge-container">
+
+        <div class="challenge-grid">
+
+
+            <div class="challenge-card">
+
+                <div class="challenge-icon">🚰</div>
+
+                <h2>Save Water</h2>
+
+                <p>
+                    Take shorter showers and avoid leaving
+                    the tap running unnecessarily.
+                </p>
+
+                <div class="challenge-points">
+                    +20 Points
+                </div>
+
+                <button
+                    class="button complete-btn"
+                    data-id="water"
+                    data-points="20"
+                    onclick="completeChallenge(this)"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+            <div class="challenge-card">
+
+                <div class="challenge-icon">🚌</div>
+
+                <h2>Use Public Transport</h2>
+
+                <p>
+                    Use a bus, train or shared transport
+                    instead of a private vehicle for one journey.
+                </p>
+
+                <div class="challenge-points">
+                    +30 Points
+                </div>
+
+                <button
+                    class="button complete-btn"
+                    data-id="transport"
+                    data-points="30"
+                    onclick="completeChallenge(this)"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+            <div class="challenge-card">
+
+                <div class="challenge-icon">🥤</div>
+
+                <h2>Skip Single-Use Plastic</h2>
+
+                <p>
+                    Avoid disposable plastic bottles, cups
+                    or bags for one day.
+                </p>
+
+                <div class="challenge-points">
+                    +25 Points
+                </div>
+
+                <button
+                    class="button complete-btn"
+                    data-id="plastic"
+                    data-points="25"
+                    onclick="completeChallenge(this)"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+            <div class="challenge-card">
+
+                <div class="challenge-icon">💡</div>
+
+                <h2>Save Electricity</h2>
+
+                <p>
+                    Switch off unnecessary lights, fans and
+                    electronic devices for one day.
+                </p>
+
+                <div class="challenge-points">
+                    +20 Points
+                </div>
+
+                <button
+                    class="button complete-btn"
+                    data-id="electricity"
+                    data-points="20"
+                    onclick="completeChallenge(this)"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+            <div class="challenge-card">
+
+                <div class="challenge-icon">🌳</div>
+
+                <h2>Plant Something</h2>
+
+                <p>
+                    Plant a tree, plant or small herb and
+                    take care of it.
+                </p>
+
+                <div class="challenge-points">
+                    +50 Points
+                </div>
+
+                <button
+                    class="button complete-btn"
+                    data-id="plant"
+                    data-points="50"
+                    onclick="completeChallenge(this)"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+            <div class="challenge-card">
+
+                <div class="challenge-icon">♻️</div>
+
+                <h2>Recycle Waste</h2>
+
+                <p>
+                    Separate recyclable materials from
+                    general household waste.
+                </p>
+
+                <div class="challenge-points">
+                    +35 Points
+                </div>
+
+                <button
+                    class="button complete-btn"
+                    data-id="recycle"
+                    data-points="35"
+                    onclick="completeChallenge(this)"
+                >
+                    Complete Challenge
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            © 2026 EcoTrack | Protect Our Planet 🌱
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        let totalPoints =
+            Number(localStorage.getItem("ecoPoints")) || 0;
+
+        let completedChallenges =
+            JSON.parse(
+                localStorage.getItem("completedChallenges") || "[]"
+            );
+
+
+        function updatePage() {
+
+            document.getElementById("points").textContent =
+                totalPoints;
+
+            updateLevel();
+
+
+            const buttons =
+                document.querySelectorAll(".complete-btn");
+
+
+            buttons.forEach(function(button) {
+
+                const challengeId =
+                    button.dataset.id;
+
+
+                if (completedChallenges.includes(challengeId)) {
+
+                    button.textContent = "✓ Completed";
+
+                    button.classList.add("completed");
+
+                    button.disabled = true;
+
+                }
+
+            });
+
+        }
+
+
+        function completeChallenge(button) {
+
+            const challengeId =
+                button.dataset.id;
+
+            const points =
+                Number(button.dataset.points);
+
+
+            if (completedChallenges.includes(challengeId)) {
+                return;
+            }
+
+
+            totalPoints =
+                totalPoints + points;
+
+
+            completedChallenges.push(challengeId);
+
+
+            localStorage.setItem(
+                "ecoPoints",
+                totalPoints
+            );
+
+
+            localStorage.setItem(
+                "completedChallenges",
+                JSON.stringify(completedChallenges)
+            );
+
+
+            updatePage();
+
+        }
+
+
+        function updateLevel() {
+
+            const level =
+                document.getElementById("level");
+
+
+            if (totalPoints >= 150) {
+
+                level.textContent =
+                    "🌳 Level 4 — Planet Protector";
+
+            }
+
+            else if (totalPoints >= 100) {
+
+                level.textContent =
+                    "🌿 Level 3 — Eco Warrior";
+
+            }
+
+            else if (totalPoints >= 50) {
+
+                level.textContent =
+                    "🌱 Level 2 — Eco Explorer";
+
+            }
+
+            else {
+
+                level.textContent =
+                    "🌱 Level 1 — Eco Beginner";
+
+            }
+
+        }
+
+
+        updatePage();
+
+    </script>
+
+
+</body>
+
+</html>

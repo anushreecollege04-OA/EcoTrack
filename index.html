@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoTrack - Environmental Sustainability</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .home-hero {
+            min-height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            background:
+                radial-gradient(
+                    circle at top,
+                    #d8f3dc,
+                    #f1f8f4 55%
+                );
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            color: #2d6a4f;
+            font-weight: bold;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .home-hero h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            color: #1b4332;
+            margin-bottom: 25px;
+        }
+
+        .home-hero h1 span {
+            color: #40916c;
+        }
+
+        .home-hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 20px;
+            line-height: 1.7;
+            color: #52796f;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-button {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #2d6a4f;
+            background: white;
+            border: 1px solid #b7cfc2;
+        }
+
+        .secondary-button:hover {
+            background: #f1f8f4;
+        }
+
+        .stats-section {
+            padding: 70px 20px;
+            background: white;
+            text-align: center;
+        }
+
+        .stats-section h2 {
+            font-size: 38px;
+            color: #1b4332;
+            margin-bottom: 45px;
+        }
+
+        .home-stats {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .home-stat {
+            padding: 30px;
+            background: #f1f8f4;
+            border-radius: 18px;
+        }
+
+        .home-stat-icon {
+            font-size: 40px;
+        }
+
+        .home-stat h3 {
+            font-size: 28px;
+            margin: 10px 0;
+            color: #2d6a4f;
+        }
+
+        .home-stat p {
+            color: #52796f;
+        }
+
+        .features-section {
+            padding: 80px 20px;
+            background: #f1f8f4;
+            text-align: center;
+        }
+
+        .features-section h2 {
+            font-size: 38px;
+            color: #1b4332;
+            margin-bottom: 15px;
+        }
+
+        .features-intro {
+            color: #52796f;
+            margin-bottom: 45px;
+            font-size: 18px;
+        }
+
+        .feature-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 18px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #1b4332;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #52796f;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            padding: 90px 20px;
+            text-align: center;
+            background: #1b4332;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            margin-bottom: 30px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 32px;
+            border-radius: 30px;
+            background: white;
+            color: #1b4332;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 800px) {
+
+            .home-hero h1 {
+                font-size: 46px;
+            }
+
+            .home-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .home-hero h1 {
+                font-size: 38px;
+            }
+
+            .home-hero p {
+                font-size: 17px;
+            }
+
+            .stats-section h2,
+            .features-section h2 {
+                font-size: 30px;
+            }
+
+            .cta-section h2 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <nav>
+
+        <div class="logo">
+            🌱 EcoTrack
+        </div>
+
+        <div>
+
+            <a href="index.html">Home</a>
+            <a href="issues.html">Issues</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="challenges.html">Challenges</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report.html">Report</a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="home-hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                🌍 Build a Sustainable Future
+            </div>
+
+            <h1>
+                Make Every
+                <span>Action</span>
+                Count.
+            </h1>
+
+            <p>
+                EcoTrack helps you understand your environmental
+                impact, develop sustainable habits, complete
+                eco-friendly challenges and contribute to a
+                cleaner planet.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a
+                    href="calculator.html"
+                    class="button">
+
+                    Calculate My Impact
+
+                </a>
+
+                <a
+                    href="challenges.html"
+                    class="secondary-button">
+
+                    Start an Eco Challenge
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="stats-section">
+
+        <h2>
+            Why Environmental Action Matters
+        </h2>
+
+        <div class="home-stats">
+
+            <div class="home-stat">
+
+                <div class="home-stat-icon">
+                    🌱
+                </div>
+
+                <h3>
+                    Small Actions
+                </h3>
+
+                <p>
+                    Individual sustainable choices can
+                    contribute to meaningful environmental change.
+                </p>
+
+            </div>
+
+
+            <div class="home-stat">
+
+                <div class="home-stat-icon">
+                    ♻️
+                </div>
+
+                <h3>
+                    Less Waste
+                </h3>
+
+                <p>
+                    Reduce, reuse and recycle to minimize
+                    the amount of waste reaching our environment.
+                </p>
+
+            </div>
+
+
+            <div class="home-stat">
+
+                <div class="home-stat-icon">
+                    🌍
+                </div>
+
+                <h3>
+                    Shared Future
+                </h3>
+
+                <p>
+                    A healthier environment benefits
+                    communities, wildlife and future generations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="features-section">
+
+        <h2>
+            Explore EcoTrack
+        </h2>
+
+        <p class="features-intro">
+            Tools designed to help you understand,
+            act and track your environmental journey.
+        </p>
+
+        <div class="feature-grid">
+
+
+            <a
+                href="calculator.html"
+                class="feature-card">
+
+                <div class="feature-icon">
+                    🧮
+                </div>
+
+                <h3>
+                    Carbon Calculator
+                </h3>
+
+                <p>
+                    Estimate your yearly carbon footprint
+                    based on everyday lifestyle choices.
+                </p>
+
+            </a>
+
+
+            <a
+                href="issues.html"
+                class="feature-card">
+
+                <div class="feature-icon">
+                    🌍
+                </div>
+
+                <h3>
+                    Environmental Issues
+                </h3>
+
+                <p>
+                    Learn about pollution, climate change,
+                    deforestation and biodiversity loss.
+                </p>
+
+            </a>
+
+
+            <a
+                href="challenges.html"
+                class="feature-card">
+
+                <div class="feature-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    Eco Challenges
+                </h3>
+
+                <p>
+                    Complete sustainable activities,
+                    earn points and level up.
+                </p>
+
+            </a>
+
+
+            <a
+                href="dashboard.html"
+                class="feature-card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Personal Dashboard
+                </h3>
+
+                <p>
+                    Track your points, challenges and
+                    environmental progress.
+                </p>
+
+            </a>
+
+
+            <a
+                href="report.html"
+                class="feature-card">
+
+                <div class="feature-icon">
+                    📢
+                </div>
+
+                <h3>
+                    Report an Issue
+                </h3>
+
+                <p>
+                    Report environmental problems
+                    you observe in your community.
+                </p>
+
+            </a>
+
+
+            <a
+                href="admin.html"
+                class="feature-card">
+
+                <div class="feature-icon">
+                    🛠️
+                </div>
+
+                <h3>
+                    Admin Panel
+                </h3>
+
+                <p>
+                    Review environmental reports
+                    submitted through EcoTrack.
+                </p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="cta-section">
+
+        <h2>
+            Ready to Make a Difference?
+        </h2>
+
+        <p>
+            Start by understanding your environmental impact.
+        </p>
+
+        <a
+            href="calculator.html"
+            class="cta-button">
+
+            Calculate Your Footprint 🌱
+
+        </a>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            © 2026 EcoTrack | Protect Our Planet 🌱
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

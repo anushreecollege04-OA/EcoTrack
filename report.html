@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Environmental Issue - EcoTrack</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .report-hero {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+
+        .report-hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .report-hero p {
+            color: #52796f;
+            font-size: 18px;
+        }
+
+        .report-container {
+            max-width: 750px;
+            margin: auto;
+            padding: 20px 20px 80px;
+        }
+
+        .report-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1b4332;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5d0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .report-button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #f1f8f4;
+            border-radius: 12px;
+            text-align: center;
+            color: #1b4332;
+        }
+
+        @media (max-width: 600px) {
+
+            .report-hero h1 {
+                font-size: 38px;
+            }
+
+            .report-box {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <nav>
+
+        <div class="logo">
+            🌱 EcoTrack
+        </div>
+
+        <div>
+
+            <a href="index.html">Home</a>
+
+            <a href="issues.html">Issues</a>
+
+            <a href="calculator.html">Calculator</a>
+
+            <a href="challenges.html">Challenges</a>
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="report.html">Report</a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="report-hero">
+
+        <h1>📢 Report an Environmental Issue</h1>
+
+        <p>
+            Help make your community cleaner by reporting
+            environmental problems around you.
+        </p>
+
+    </section>
+
+
+    <section class="report-container">
+
+        <div class="report-box">
+
+
+            <div class="form-group">
+
+                <label for="issueType">
+                    🌍 Type of Issue
+                </label>
+
+                <select id="issueType">
+
+                    <option value="">
+                        Select an issue
+                    </option>
+
+                    <option value="Garbage Dumping">
+                        🗑️ Garbage Dumping
+                    </option>
+
+                    <option value="Water Pollution">
+                        💧 Water Pollution
+                    </option>
+
+                    <option value="Air Pollution">
+                        🌫️ Air Pollution
+                    </option>
+
+                    <option value="Illegal Tree Cutting">
+                        🌳 Illegal Tree Cutting
+                    </option>
+
+                    <option value="Plastic Waste">
+                        ♻️ Plastic Waste
+                    </option>
+
+                    <option value="Other">
+                        ⚠️ Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="location">
+                    📍 Location
+                </label>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Example: Near my college"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="severity">
+                    🚨 Severity
+                </label>
+
+                <select id="severity">
+
+                    <option value="">
+                        Select severity
+                    </option>
+
+                    <option value="Low">
+                        🟢 Low
+                    </option>
+
+                    <option value="Medium">
+                        🟡 Medium
+                    </option>
+
+                    <option value="High">
+                        🔴 High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="description">
+                    📝 Describe the problem
+                </label>
+
+                <textarea
+                    id="description"
+                    placeholder="Describe what you observed..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="photo">
+                    📷 Add a photo (optional)
+                </label>
+
+                <input
+                    type="file"
+                    id="photo"
+                    accept="image/*"
+                >
+
+            </div>
+
+
+            <button
+                class="button report-button"
+                onclick="submitReport()"
+            >
+                Submit Environmental Report
+            </button>
+
+
+            <div
+                class="success-message"
+                id="successMessage"
+            >
+
+                <h2>✅ Report Submitted</h2>
+
+                <p>
+                    Thank you for helping protect the environment.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            © 2026 EcoTrack | Protect Our Planet 🌱
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        function submitReport() {
+
+            const issueType =
+                document.getElementById("issueType").value;
+
+            const location =
+                document.getElementById("location").value.trim();
+
+            const severity =
+                document.getElementById("severity").value;
+
+            const description =
+                document.getElementById("description").value.trim();
+
+
+            if (
+                issueType === "" ||
+                location === "" ||
+                severity === "" ||
+                description === ""
+            ) {
+
+                alert(
+                    "Please fill in all required fields."
+                );
+
+                return;
+
+            }
+
+
+            const report = {
+
+                id: Date.now(),
+
+                issueType: issueType,
+
+                location: location,
+
+                severity: severity,
+
+                description: description,
+
+                date: new Date().toLocaleString()
+
+            };
+
+
+            const reports =
+                JSON.parse(
+                    localStorage.getItem("ecoReports") || "[]"
+                );
+
+
+            reports.push(report);
+
+
+            localStorage.setItem(
+                "ecoReports",
+                JSON.stringify(reports)
+            );
+
+
+            document.getElementById(
+                "successMessage"
+            ).style.display = "block";
+
+
+            document.getElementById("issueType").value = "";
+
+            document.getElementById("location").value = "";
+
+            document.getElementById("severity").value = "";
+
+            document.getElementById("description").value = "";
+
+            document.getElementById("photo").value = "";
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
